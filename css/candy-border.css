@@ -1,0 +1,143 @@
+.candy-portrait {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(calc(100% - 38px), 420px);
+  margin: 22px 0 16px;
+}
+
+.candy-portrait .hero-photo {
+  display: block;
+  max-width: none;
+}
+
+.portrait-trim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff6ef;
+}
+
+.trim-rainbow {
+  position: absolute;
+  top: 0;
+  right: -5%;
+  width: 35%;
+  aspect-ratio: 2 / 1;
+  transform: translateY(-63%) rotate(11deg);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%,
+    transparent 42%, #c8b2eb 43% 52%, #a6dfd4 53% 62%,
+    #ffe39d 63% 72%, #ffc197 73% 82%, #f59ebc 83% 92%,
+    #fff6ef 93% 100%, transparent 101%);
+  filter: drop-shadow(0 3px 2px #902c5933);
+}
+
+.trim-rainbow::before,
+.trim-rainbow::after {
+  content: "";
+  position: absolute;
+  bottom: -9%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: #fff8ef;
+  box-shadow: 5px -4px 0 -1px #fff8ef;
+}
+
+.trim-rainbow::before { left: -3%; }
+.trim-rainbow::after { right: -1%; }
+
+.trim-candy {
+  --sweet: #ed91b3;
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1.55;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  filter: drop-shadow(0 3px 2px #902c5938);
+}
+
+.trim-candy::before,
+.trim-candy::after {
+  content: "";
+  position: absolute;
+}
+
+.trim-candy::before {
+  inset: 10% 0;
+  background: var(--sweet);
+  clip-path: polygon(0 0, 50% 33%, 100% 0, 94% 50%, 100% 100%, 50% 67%, 0 100%, 6% 50%);
+}
+
+.trim-candy::after {
+  inset: 0 24%;
+  border: 2px solid #fff5e9;
+  border-radius: 45%;
+  background: repeating-linear-gradient(120deg, var(--sweet) 0 5px, #fff4e7 5px 9px);
+}
+
+.trim-candy--pink { top: 18%; left: 0; --angle: -56deg; }
+.trim-candy--mint { top: 50%; left: 0; --angle: 35deg; --sweet: #8cd6c8; }
+.trim-candy--lavender { top: 76%; left: -1%; --angle: -29deg; --sweet: #c6a6e2; }
+.trim-candy--peach { top: 51%; left: 99%; --angle: -34deg; --sweet: #f6b18f; }
+.trim-candy--rose { top: 86%; left: 100%; --angle: 34deg; }
+
+.trim-peppermint {
+  position: absolute;
+  top: 69%;
+  right: -3%;
+  width: 10%;
+  aspect-ratio: 1;
+  border: 2px solid #fff6ef;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 12deg, #e99dbc 0 30deg, #fff6ef 30deg 60deg);
+  box-shadow: 0 3px 4px #902c5933;
+}
+
+@media (max-width: 650px) {
+  .candy-portrait { width: min(calc(100% - 42px), 310px); }
+}
+
+.hero .intro > div > .eyebrow {
+  max-width: 28ch;
+  margin: 0;
+  color: #87435e;
+  font-size: clamp(14px, 1.65vw, 18px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+@media (max-width: 650px) {
+  .hero .intro > div > .eyebrow { margin-inline: auto; }
+}
+
+/* Each decoration slides along its own edge of the portrait. */
+.portrait-trim > span {
+  animation: candy-border-drift var(--drift-duration, 3.1s) ease-in-out
+    var(--drift-delay, 0s) infinite alternate;
+  --drift-from: 0 -10px;
+  --drift-to: 0 12px;
+}
+
+.portrait-trim > .trim-rainbow {
+  --drift-from: -13px 0;
+  --drift-to: 9px 0;
+  --drift-duration: 4.2s;
+}
+
+.trim-candy--pink { --drift-duration: 2.6s; --drift-delay: -.8s; }
+.trim-candy--mint { --drift-duration: 3.7s; --drift-delay: -1.7s; }
+.trim-candy--lavender { --drift-duration: 3.2s; --drift-delay: -2.4s; }
+.trim-candy--peach { --drift-duration: 3.9s; --drift-delay: -2.7s; }
+.trim-peppermint { --drift-duration: 2.8s; --drift-delay: -.9s; }
+.trim-candy--rose { --drift-duration: 3.5s; --drift-delay: -1.2s; }
+
+@keyframes candy-border-drift {
+  from { translate: var(--drift-from); }
+  to { translate: var(--drift-to); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-trim > span { animation: none; }
+}
